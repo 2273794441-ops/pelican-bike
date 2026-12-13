@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bde9f5">
+  <title>鹈鹕骑自行车</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
+      background: #bde9f5;
+      color: #214859;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(180deg, #bde9f5 0%, #e7f8f7 100%);
+    }
+    main { width: min(100%, 1020px); }
+    .scene {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+      border: 1px solid rgba(55, 117, 132, .14);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgba(38, 91, 105, .18);
+      background: #c9eff5;
+    }
+    .caption {
+      margin: 15px 0 0;
+      text-align: center;
+      color: #477182;
+      font-size: 13px;
+      letter-spacing: .18em;
+      font-weight: 700;
+    }
+    .wheel-spin { transform-box: view-box; transform-origin: 350px 415px; animation: spin 3.2s linear infinite; }
+    .front-wheel-spin { transform-box: view-box; transform-origin: 610px 415px; animation: spin 3.2s linear infinite; }
+    .crank-spin { transform-box: view-box; transform-origin: 468px 415px; animation: spin 1.15s linear infinite; }
+    .road-dashes { animation: road 1.35s linear infinite; }
+    .cloud-slow { animation: drift 22s linear infinite alternate; }
+    .cloud-fast { animation: drift 15s linear infinite alternate-reverse; }
+    .bird-body { transform-box: view-box; transform-origin: 445px 260px; animation: bob 1.15s ease-in-out infinite; }
+    .wing { transform-box: view-box; transform-origin: 450px 253px; animation: flap 1.15s ease-in-out infinite; }
+    .bird-head { transform-box: view-box; transform-origin: 510px 155px; animation: nod 1.15s ease-in-out infinite; }
+    .leg-front { transform-box: view-box; transform-origin: 476px 350px; animation: pedal-front 1.15s ease-in-out infinite; }
+    .leg-back { transform-box: view-box; transform-origin: 425px 349px; animation: pedal-back 1.15s ease-in-out infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes road { to { transform: translateX(-220px); } }
+    @keyframes drift { to { transform: translateX(46px); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes flap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+    @keyframes nod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2deg); } }
+    @keyframes pedal-front { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(9deg); } }
+    @keyframes pedal-back { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-9deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="动画：鹈鹕骑着自行车兜风">
+    <svg class="scene" viewBox="0 0 960 560" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="title">鹈鹕骑自行车</title>
+      <desc id="desc">一只戴着小头盔的鹈鹕骑着蓝绿色自行车，车轮旋转，双腿踩踏，海风吹动云朵。</desc>
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#a8e3f0"/>
+          <stop offset="1" stop-color="#e8f7ed"/>
+        </linearGradient>
+        <linearGradient id="feather" x2="0" y2="1">
+          <stop stop-color="#fff9e9"/>
+          <stop offset="1" stop-color="#e9dfc8"/>
+        </linearGradient>
+        <linearGradient id="bill" x2="0" y2="1">
+          <stop stop-color="#ffba58"/>
+          <stop offset="1" stop-color="#f28a42"/>
+        </linearGradient>
+        <linearGradient id="frame" x2="0" y2="1">
+          <stop stop-color="#55c5b6"/>
+          <stop offset="1" stop-color="#278b91"/>
+        </linearGradient>
+        <pattern id="speckle" width="19" height="19" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="5" r="1" fill="#d8d1bf" opacity=".36"/>
+          <circle cx="14" cy="13" r="1.2" fill="#d8d1bf" opacity=".28"/>
+        </pattern>
+      </defs>
+
+      <!-- Sky and sea-side scenery -->
+      <rect width="960" height="560" fill="url(#sky)"/>
+      <circle cx="808" cy="105" r="46" fill="#ffe89a" opacity=".92"/>
+      <circle cx="808" cy="105" r="61" fill="#ffe89a" opacity=".18"/>
+      <g class="cloud-slow" fill="#fff" opacity=".78">
+        <path d="M120 128c-19 0-34-12-34-28 0-15 13-27 30-28 7-19 24-31 44-31 25 0 45 19 47 43 17 1 30 12 30 27 0 10-7 18-17 17z"/>
+      </g>
+      <g class="cloud-fast" fill="#fff" opacity=".62">
+        <path d="M685 206c-15 0-27-9-27-21s10-21 24-22c6-15 19-24 35-24 20 0 35 14 37 34 13 1 24 9 24 20 0 8-6 14-14 13z"/>
+      </g>
+      <path d="M0 339c108-23 186-19 281 1 114 24 217 15 321-8 126-28 245-22 358 5v103H0z" fill="#a7dccc" opacity=".56"/>
+      <path d="M0 376c130-24 216-10 318 8 110 19 219 15 326-8 126-27 214-18 316 1v75H0z" fill="#83cbbd" opacity=".44"/>
+
+      <!-- Ground -->
+      <path d="M0 427c152-14 292-12 449-1 176 13 331 15 511-2v136H0z" fill="#f4e8c9"/>
+      <path d="M0 453c158-10 312-8 466 2 169 11 324 10 494-1" fill="none" stroke="#e4d4ad" stroke-width="3" opacity=".65"/>
+      <g fill="none" stroke="#d0bb8c" stroke-width="5" stroke-linecap="round" opacity=".8" class="road-dashes">
+        <path d="M30 502h84m77 0h84m77 0h84m77 0h84m77 0h84m77 0h84m77 0h84m77 0h84"/>
+      </g>
+      <ellipse cx="482" cy="435" rx="286" ry="21" fill="#4a8790" opacity=".13"/>
+
+      <!-- Bicycle wheels -->
+      <g fill="none" stroke-linecap="round">
+        <g class="wheel-spin" stroke="#24525c">
+          <circle cx="350" cy="415" r="77" stroke-width="12"/>
+          <circle cx="350" cy="415" r="66" stroke="#fbfff7" stroke-width="3" opacity=".9"/>
+          <g stroke="#7fa5a1" stroke-width="2.2" opacity=".88">
+            <path d="M350 349v132M284 415h132M303 368l94 94m0-94-94 94M325 352l50 126m-50 0 50-126m-64 63 128 50m-128 0 128-50"/>
+          </g>
+          <circle cx="350" cy="415" r="8" fill="#f9c76c" stroke="#24525c" stroke-width="3"/>
+        </g>
+        <g class="front-wheel-spin" stroke="#24525c">
+          <circle cx="610" cy="415" r="77" stroke-width="12"/>
+          <circle cx="610" cy="415" r="66" stroke="#fbfff7" stroke-width="3" opacity=".9"/>
+          <g stroke="#7fa5a1" stroke-width="2.2" opacity=".88">
+            <path d="M610 349v132M544 415h132M563 368l94 94m0-94-94 94m-22-63 50 126m14 0 50-126m-114 63 128 50m-128 0 128-50"/>
+          </g>
+          <circle cx="610" cy="415" r="8" fill="#f9c76c" stroke="#24525c" stroke-width="3"/>
+        </g>
+      </g>
+
+      <!-- Bicycle frame, fork, seat and handlebars -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#216a73" stroke-width="15" opacity=".2" transform="translate(0 4)">
+          <path d="M350 415 410 302 468 415 350 415M410 302h140l-82 113M550 302l60 113M550 302l12-34"/>
+        </g>
+        <g stroke="url(#frame)" stroke-width="10">
+          <path d="M350 415 410 302 468 415 350 415M410 302h140l-82 113M550 302l60 113M550 302l12-34"/>
+        </g>
+        <path d="M410 302l58 113" stroke="#b4eee0" stroke-width="3" opacity=".75"/>
+        <path d="M397 296q16-9 37-1l-2 9q-20 2-37 0z" fill="#304e58" stroke="#203f4a" stroke-width="3"/>
+        <path d="M552 266l34-1m-28 1-12 9m35-10 10 8" stroke="#304e58" stroke-width="7"/>
+        <path d="M542 299l13 2" stroke="#f5bf67" stroke-width="5"/>
+      </g>
+      <g fill="#f6bd5e" stroke="#24525c" stroke-width="4">
+        <circle cx="468" cy="415" r="12"/>
+      </g>
+      <g class="crank-spin" fill="none" stroke="#304e58" stroke-linecap="round" stroke-width="6">
+        <path d="M468 415l24-18M468 415l-24 18"/>
+        <path d="M483 397h20m-59 36h-20" stroke-width="5"/>
+      </g>
+
+      <!-- Pelican legs, with a gentle alternating pedalling motion -->
+      <g fill="none" stroke="#566b64" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M431 280q-9 34-7 66"/>
+        <path class="leg-back" d="M424 343q8 28 22 63"/>
+        <path d="M459 280q14 34 18 67"/>
+        <path class="leg-front" d="M477 345q-8 28 7 60"/>
+      </g>
+      <g fill="#f2a84d" stroke="#d98239" stroke-width="2">
+        <path d="M437 405q9-3 14 3l8 7-20 3-12-6q1-5 10-7z"/>
+        <path d="M479 400q8-3 13 3l11 8-19 4-12-7q0-5 7-8z"/>
+      </g>
+
+      <!-- Pelican body -->
+      <g class="bird-body">
+        <path d="M403 255q-34-14-55 4 21 6 36 28 16-4 33-18" fill="#426575" stroke="#365765" stroke-width="3"/>
+        <ellipse cx="449" cy="252" rx="65" ry="48" fill="url(#feather)" stroke="#d8cfba" stroke-width="3"/>
+        <ellipse cx="449" cy="252" rx="63" ry="46" fill="url(#speckle)"/>
+        <path d="M401 257c6-26 29-43 57-43 24 0 41 12 50 28-18 4-31 16-40 34-20 12-46 7-67-19z" fill="#537c89"/>
+        <path d="M421 256q22-24 55-16m-45 29q18-19 43-18" fill="none" stroke="#9db6b5" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+        <path d="M395 247q-10 9-15 20m25-24q-9 11-10 20" fill="none" stroke="#304e58" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="wing">
+        <path d="M421 232q32-24 66-7 18 10 22 27-33-8-51 22-21-2-37-18z" fill="#527c89" stroke="#365765" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M431 244q23-15 47-10m-39 24q20-15 42-12m-31 24q14-12 29-12" fill="none" stroke="#a9c2bd" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      </g>
+
+      <!-- Neck, helmet, face and the unmistakable bill -->
+      <g class="bird-head">
+        <path d="M476 241q20-22 23-54 1-19 5-32 13-12 26-1 7 9 0 25-9 18-5 42 4 23 24 37-22 14-48 4-20-7-25-21z" fill="url(#feather)" stroke="#d8cfba" stroke-width="3"/>
+        <path d="M495 213q15 11 34 7" fill="none" stroke="#e2d8c5" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="516" cy="151" rx="28" ry="29" fill="#fff8e9" stroke="#d8cfba" stroke-width="3"/>
+        <!-- little cycling helmet -->
+        <path d="M488 147q3-26 29-29 22 0 31 19l-3 10q-26-9-57 0z" fill="#f2b957" stroke="#d89042" stroke-width="3"/>
+        <path d="M491 147q31-9 56 0" fill="none" stroke="#fff0be" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="525" cy="153" r="4.5" fill="#263f49"/>
+        <circle cx="526.5" cy="151.5" r="1.4" fill="#fff"/>
+        <path d="M539 158q9 0 14 5" fill="none" stroke="#d88d43" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- long upper bill and soft throat pouch -->
+        <path d="M538 153q54 7 125 23-37 13-92 5-21-3-39-16z" fill="url(#bill)" stroke="#d77a39" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M540 162q37 17 123 14-10 22-48 26-49 2-69-25z" fill="#ef9a50" stroke="#d77a39" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M550 165q43 12 99 12" fill="none" stroke="#ffd382" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+        <path d="M568 183q18 9 39 8" fill="none" stroke="#cc703f" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+      </g>
+
+      <!-- Breezy motion marks and small scenic accents -->
+      <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75">
+        <path d="M711 278h51m-33 14h29m-91-31h26"/>
+        <path d="M222 230h33m-20 12h22" opacity=".65"/>
+      </g>
+      <g fill="#fff8df" opacity=".9">
+        <circle cx="179" cy="397" r="4"/><circle cx="759" cy="389" r="3"/><circle cx="724" cy="432" r="4"/>
+      </g>
+      <g font-family="Trebuchet MS, sans-serif" text-anchor="middle">
+        <text x="480" y="91" font-size="18" font-weight="700" letter-spacing="5" fill="#3c7884" opacity=".78">SEASIDE RIDE</text>
+      </g>
+    </svg>
+    <p class="caption">PEDAL · FLAP · WADDLE</p>
+  </main>
+</body>
+</html>
